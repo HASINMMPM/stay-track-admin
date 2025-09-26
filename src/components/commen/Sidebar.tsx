@@ -89,8 +89,9 @@ const Sidebar = () => {
             }`}
           />
         </div>
-        <hr className="h-px bg-gray-300 dark:bg-gray-600 w-full" />
+        <hr className={`h-px bg-gray-300 dark:bg-gray-600 w-full ${isOpen ? "opacity-100" : "opacity-0"}`} />
       </div>
+       
   
       {/* Theme Toggle */}
       <div className="mt-8">
@@ -154,18 +155,18 @@ const Sidebar = () => {
   
       {/* Logout */}
       <button
-        className={`mt-auto flex items-center justify-between gap-3  rounded-lg 
-                   bg-red-600 text-white font-medium 
-                   hover:bg-red-700 transition-colors ${isOpen ? "p-3" : "p-1"}`
+        className={`cursor-pointer mt-auto flex items-center justify-between gap-3  rounded-lg 
+                    text-white font-medium  hover:bg-red-500/10 
+                   transition-colors ${isOpen ? "p-3" : "p-1"}`
       }>
         <span
-          className={`text-sm lg:text-base transition-opacity duration-300 ${
+          className={`text-red-500 text-sm lg:text-base transition-opacity duration-300 ${
             isOpen ? "opacity-100 delay-200" : "opacity-0 hidden"
           }`}
         >
           Logout
         </span>
-        <FaSignOutAlt className="text-2xl lg:text-3xl" />
+        <FaSignOutAlt className="text-2xl lg:text-3xl text-red-500" />
       </button>
     </aside>
   );

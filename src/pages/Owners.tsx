@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { axiosApi } from "../utils/api";
 import type { Owner, OwnerGetResponse } from "../types/owner.types.js";
+import {ThreeDot } from "react-loading-indicators";
 
 const Owners = () => {
   const [owners, setOwners] = useState<Owner[]>([]);
@@ -15,7 +16,7 @@ const Owners = () => {
     setLoading(true);
     const api = new axiosApi(); 
     api
-      .get<OwnerGetResponse>("auth/get")
+      .get<OwnerGetResponse>("auth/get?role=owner")
       .then((res) => {
         setOwners(res.doc);
         setLoading(false);
@@ -55,9 +56,9 @@ const Owners = () => {
 
         <tbody>
           {loading ? (
-            <tr>
-              <td colSpan={5} className="text-center">
-                Loading...
+            <tr className="">
+              <td colSpan={5} className="text-center py-2">
+              <ThreeDot variant="bounce" color="#006d77" size="medium" text="" textColor="" />
               </td>
             </tr>
           ) : owners.length > 0 ? (
