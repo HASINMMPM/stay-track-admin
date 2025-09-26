@@ -1,0 +1,43 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dajrk, .dark *));   
+
+@theme {
+  /* Primary – Teal (#006d77) */
+  --color-primary-50:  #f0fafa;
+  --color-primary-100: #ccf0f2;
+  --color-primary-200: #99dfe3;
+  --color-primary-300: #66c7cb;
+  --color-primary-400: #33a7ac;
+  --color-primary-500: #006d77; /* Main Primary */
+  --color-primary-600: #005d65;
+  --color-primary-700: #004b51;
+  --color-primary-800: #003a3f;
+  --color-primary-900: #00292d;
+  --color-primary-950: #001618;
+
+  /* Secondary – Soft Peach (#ffc9b9) */
+  --color-secondary-50:  #fff9f7;
+  --color-secondary-100: #ffeae4;
+  --color-secondary-200: #ffd5ca;
+  --color-secondary-300: #ffc9b9; /* Main Secondary */
+  --color-secondary-400: #f5a891;
+  --color-secondary-500: #e48872;
+  --color-secondary-600: #cc6a55;
+  --color-secondary-700: #a95244;
+  --color-secondary-800: #843e36;
+  --color-secondary-900: #5f2b26;
+  --color-secondary-950: #3e1a16;
+
+  /* Tertiary – Warm Amber (#d68c45) */
+  --color-tertiary-50:  #fdf8f3;
+  --color-tertiary-100: #f9e9d6;
+  --color-tertiary-200: #f2d0a8;
+  --color-tertiary-300: #e9b47a;
+  --color-tertiary-400: #df9953;
+  --color-tertiary-500: #d68c45; /* Main Tertiary */
+  --color-tertiary-600: #b97336;
+  --color-tertiary-700: #93592c;
+  --color-tertiary-800: #6e4222;
+  --color-tertiary-900: #4a2c18;
+  --color-tertiary-950: #29170c;
+}
