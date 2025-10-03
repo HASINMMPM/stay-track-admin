@@ -1,35 +1,37 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { axiosApi } from "../utils/api";
-import type { Building, PaginatedBuildings } from "../types/building.types";
+import type { Building } from "../types/building.types";
 import { ThreeDot } from "react-loading-indicators";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchApprovedBuildings } from "../features/buildingSlice";
+import type { RootState } from "../store/store";
 
 const Properties = () => {
-  const [properties, setProperties] = useState<Building[]>([]);
-  const [loading, setLoading] = useState(true);
-  const api = new axiosApi();
-  const fetchProperties = async () => {
-    const response = await api.get<PaginatedBuildings>(
-      "/building/get-all/?status=approved"
-    );
-    setProperties(response.doc);
-    console.log(response);
-    setLoading(false);
-  };
+  const dispatch = useDispatch();
+  const { buildingsList, buildingsLoading, error } = useSelector(
+    (state: RootState) => state.building
+  );
   const handleDelete = async (id: string) => {
+    const api = new axiosApi();
     const response = await api.delete(`/building/delete/${id}`);
     alert(response);
-    fetchProperties();
+    dispatch(fetchApprovedBuildings() as any);
   };
   useEffect(() => {
-    fetchProperties();
-  }, []);
-
+    dispatch(fetchApprovedBuildings() as any);
+  }, [dispatch]);
+  
+  if (error) return(
+    <div className="flex justify-center items-center h-screen">
+       <p className="text-red-500 text-center text-xl">Error: {error}</p>
+    </div>
+  )
   return (
     <div>
       <h1 className="text-2xl md:text-3xl lg:text-4xl text-primary-500 font-bold text-center my-12 dark:text-primary-100">
         Properties
       </h1>
-      {loading ? (
+      {buildingsLoading ? (
         <div className="w-full flex justify-center items-center">
           <ThreeDot
             variant="bounce"
@@ -70,8 +72,11 @@ const Properties = () => {
             </tr>
           </thead>
           <tbody>
-            {properties.map((property: Building, index: number) => (
-              <tr key={index} className="even:bg-secondary-50 even:dark:bg-gray-800 odd:bg-white odd:dark:bg-gray-700/30">
+            {buildingsList.map((property: Building, index: number) => (
+              <tr
+                key={index}
+                className="even:bg-secondary-50 even:dark:bg-gray-800 odd:bg-white odd:dark:bg-gray-700/30"
+              >
                 <td className="bg-teritory-50 border border-gray-300 px-4 py-2">
                   {property.name}
                 </td>
@@ -94,7 +99,10 @@ const Properties = () => {
                   {property.state}
                 </td>
                 <td className="bg-teritory-100 border border-gray-300 px-4 py-2">
-                  <button className=" cursor-pointer bg-red-500 text-white px-3 py-1 rounded" onClick={() => handleDelete(property._id)}>
+                  <button
+                    className=" cursor-pointer bg-red-500 text-white px-3 py-1 rounded"
+                    onClick={() => handleDelete(property._id)}
+                  >
                     Delete
                   </button>
                 </td>

@@ -4,13 +4,13 @@ import {
   FaBuilding,
   FaHome,
   FaLessThan,
-  FaSignOutAlt,
   FaUser,
 } from "react-icons/fa";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { MdOutlineReport } from "react-icons/md";
-import { FiSettings } from "react-icons/fi";
+import { FiLogIn, FiSettings } from "react-icons/fi";
 import { IoMoon, IoSunny } from "react-icons/io5";
+import { BiLogOut } from "react-icons/bi";
 
 const Sidebar = () => {
   const [isOpen, setIsOpen] = useState(true);
@@ -36,12 +36,13 @@ const Sidebar = () => {
       path: "/request-building",
     },
     { name: "Reports", icon: <MdOutlineReport />, path: "/reports" },
-    { name: "Settings", icon: <FiSettings />, path: "/settings" },
+    { name: "Settings", icon: <FiSettings />, path: "/settings" }
   ];
   const [dark, setDark] = useState(
     () => localStorage.getItem("theme") === "dark"
   );
-
+  const token = localStorage.getItem("token");
+  const navigate = useNavigate();
   // Apply theme to <html>
   useEffect(() => {
     if (dark) {
@@ -57,6 +58,7 @@ const Sidebar = () => {
     setDark(!dark);
     document.body.classList.toggle("dark");
   };
+
   return (
     <aside
       className={`flex flex-col justify-between relative duration-700 bg-tertiary-100 dark:bg-gray-800 min-h-screen p-6
@@ -77,7 +79,7 @@ const Sidebar = () => {
           }`}
         />
       </div>
-  
+
       {/* Upper Part */}
       <div className="flex flex-col items-center gap-4">
         <div className="logo">
@@ -89,20 +91,24 @@ const Sidebar = () => {
             }`}
           />
         </div>
-        <hr className={`h-px bg-gray-300 dark:bg-gray-600 w-full ${isOpen ? "opacity-100" : "opacity-0"}`} />
+        <hr
+          className={`h-px bg-gray-300 dark:bg-gray-600 w-full ${
+            isOpen ? "opacity-100" : "opacity-0"
+          }`}
+        />
       </div>
-       
-  
+
       {/* Theme Toggle */}
       <div className="mt-8">
         <button
           onClick={darkModeHandler}
-          className={`flex items-center gap-3 w-full rounded-lg ${isOpen ? "p-3" : "p-1"} 
+          className={`flex items-center gap-3 w-full rounded-lg ${
+            isOpen ? "p-3" : "p-1"
+          } 
                      text-primary-500 dark:text-primary-100 
                      hover:bg-primary-100/10 dark:hover:bg-primary-100/10 
-                     transition-colors`
-        }>
-        
+                     transition-colors`}
+        >
           {dark ? (
             <>
               <IoSunny className="text-2xl lg:text-3xl" />
@@ -128,7 +134,7 @@ const Sidebar = () => {
           )}
         </button>
       </div>
-  
+
       {/* Navigation */}
       <nav className="flex flex-col mt-8 gap-2 flex-grow">
         {navigation.map((item, index) => (
@@ -152,25 +158,43 @@ const Sidebar = () => {
           </Link>
         ))}
       </nav>
-  
+
       {/* Logout */}
-      <button
-        className={`cursor-pointer mt-auto flex items-center justify-between gap-3  rounded-lg 
-                    text-white font-medium  hover:bg-red-500/10 
-                   transition-colors ${isOpen ? "p-3" : "p-1"}`
-      }>
-        <span
-          className={`text-red-500 text-sm lg:text-base transition-opacity duration-300 ${
-            isOpen ? "opacity-100 delay-200" : "opacity-0 hidden"
-          }`}
+      {token ? (
+        <button
+          onClick={() => {
+            localStorage.removeItem("token");
+            navigate("/login");
+          }}
+          className={`cursor-pointer mt-auto flex items-center justify-between gap-3 rounded-lg 
+          text-white font-medium hover:bg-red-500/10 
+          transition-colors ${isOpen ? "p-3" : "p-1"}
+        `}
         >
-          Logout
-        </span>
-        <FaSignOutAlt className="text-2xl lg:text-3xl text-red-500" />
-      </button>
+          <BiLogOut className="text-2xl lg:text-3xl" />
+          <span className="text-sm lg:text-base transition-opacity duration-300">
+            Logout
+          </span>
+        </button>
+      ) : (
+        <button
+          className={`text-primary-800 hover:text-white bg-primary-300 cursor-pointer mt-auto flex items-center justify-between gap-3 rounded-lg 
+                font-medium hover:bg-primary-500/40 
+                transition-colors ${isOpen ? "p-3" : "p-1"}`}
+          onClick={() => navigate("/login")}
+        >
+          <span
+            className={` text-sm lg:text-base transition-opacity duration-300 ${
+              isOpen ? "opacity-100 delay-200" : "opacity-0 hidden"
+            }`}
+          >
+            Login
+          </span>
+          <FiLogIn className="text-2xl lg:text-3xl " />
+        </button>
+      )}
     </aside>
   );
-  
 };
 
 export default Sidebar;
