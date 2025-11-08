@@ -1,4 +1,4 @@
-import logo from "../../assets/logo.png";
+import logo from "../../assets/logo.webp";
 const Footer = () => {
   return (
     <footer className="bg-tertiary-100 text-primary-700 py-6 px-8 flex flex-col md:flex-row items-center justify-between">

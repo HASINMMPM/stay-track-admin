@@ -16,7 +16,8 @@ export const loginUser = createAsyncThunk<
   try {
     const response = await api.post<AuthResponse>("/auth/login", data);
     console.log("response", response);
-    localStorage.setItem("token", response.token);
+    // Setting a cookie
+    document.cookie = "token=" + response.token + "; path=/";
     return response.user;
   } catch (err: any) {
     return rejectWithValue(err.message); // <-- clean message from handleError
